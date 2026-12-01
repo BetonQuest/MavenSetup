@@ -416,6 +416,7 @@
         </executions>
         <configuration>
           <parallel>all</parallel>
+          <useUnlimitedThreads>true</useUnlimitedThreads>
           <includes>
             <include>**/*IT.java</include>
           </includes>
