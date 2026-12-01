@@ -18,7 +18,7 @@
 
   <properties>
     <!-- project version -->
-    <revision>2.16.0</revision>
+    <revision>2.16.1</revision>
     <changelist>-SNAPSHOT</changelist>
     <!-- project properties -->
     <skipShade>false</skipShade>
@@ -393,13 +393,20 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
-          <parallel>all</parallel>
-          <useUnlimitedThreads>true</useUnlimitedThreads>
           <includes>
             <include>**/*Test.java</include>
           </includes>
           <groups>${includedSurefireGroups}</groups>
           <excludedGroups>${excludedSurefireGroups.default}</excludedGroups>
+          <properties>
+            <configurationParameters>
+              junit.jupiter.execution.parallel.enabled = true
+              junit.jupiter.execution.parallel.mode.default = concurrent
+              junit.jupiter.execution.parallel.mode.classes.default = concurrent
+              junit.jupiter.execution.parallel.config.strategy = dynamic
+              junit.jupiter.execution.parallel.config.dynamic.factor = 1.0
+            </configurationParameters>
+          </properties>
         </configuration>
       </plugin>
       <plugin>
@@ -415,13 +422,20 @@
           </execution>
         </executions>
         <configuration>
-          <parallel>all</parallel>
-          <useUnlimitedThreads>true</useUnlimitedThreads>
           <includes>
             <include>**/*IT.java</include>
           </includes>
           <groups>${includedFailsafeGroups}</groups>
           <excludedGroups>${excludedFailsafeGroups.default}</excludedGroups>
+          <properties>
+            <configurationParameters>
+              junit.jupiter.execution.parallel.enabled = true
+              junit.jupiter.execution.parallel.mode.default = concurrent
+              junit.jupiter.execution.parallel.mode.classes.default = concurrent
+              junit.jupiter.execution.parallel.config.strategy = dynamic
+              junit.jupiter.execution.parallel.config.dynamic.factor = 1.0
+            </configurationParameters>
+          </properties>
         </configuration>
       </plugin>
       <plugin>
@@ -638,6 +652,7 @@
           <excludeFilterFile>config/spotbugs-exclude.xml</excludeFilterFile>
           <effort>max</effort>
           <threshold>low</threshold>
+          <skipEmptyReport>true</skipEmptyReport>
         </configuration>
       </plugin>
       <plugin>
