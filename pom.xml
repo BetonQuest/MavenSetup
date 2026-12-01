@@ -22,6 +22,7 @@
     <changelist>-SNAPSHOT</changelist>
     <!-- project properties -->
     <skipShade>false</skipShade>
+    <argLine/>
     <!-- project test groups -->
     <includedSurefireGroups>none() | any()</includedSurefireGroups>
     <includedFailsafeGroups>none() | any()</includedFailsafeGroups>
@@ -325,6 +326,17 @@
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>properties</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-clean-plugin</artifactId>
         <configuration>
           <filesets combine.children="append">
@@ -393,6 +405,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
+          <argLine>@{argLine} -Xshare:off -javaagent:${org.mockito:mockito-core:jar}</argLine>
           <includes>
             <include>**/*Test.java</include>
           </includes>
@@ -422,6 +435,7 @@
           </execution>
         </executions>
         <configuration>
+          <argLine>@{argLine} -Xshare:off -javaagent:${org.mockito:mockito-core:jar}</argLine>
           <includes>
             <include>**/*IT.java</include>
           </includes>
