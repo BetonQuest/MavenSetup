@@ -1,0 +1,37 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.betonquest.parent</groupId>
+    <artifactId>versions</artifactId>
+    <version>${revision}${changelist}</version>
+    <relativePath>../versions/pom.xml</relativePath>
+  </parent>
+
+  <artifactId>checkstyle</artifactId>
+  <name>Checkstyle</name>
+  <description>Custom Checkstyle rules</description>
+
+  <properties>
+    <revision>2.17.0</revision>
+    <changelist>-SNAPSHOT</changelist>
+    <maven-checkstyle-plugin.checkstyle.version>12.3.1</maven-checkstyle-plugin.checkstyle.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.puppycrawl.tools</groupId>
+      <artifactId>checkstyle</artifactId>
+      <version>${maven-checkstyle-plugin.checkstyle.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>6.0.3</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

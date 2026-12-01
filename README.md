@@ -22,6 +22,16 @@ A basic setup for all maven projects containing building and tools for java.
     </project>
     ````
 
+### Options
+
+Add additional checkstyle configuration by placing a `checkstyle-project.xml` file in the `.config` directory of your project.
+You may override the location of the file by overriding the following property to your pom.xml:
+````xml
+<properties>
+    <checkstyle.additional.config.location>${maven.multiModuleProjectDirectory}/.config/checkstyle-project.xml</checkstyle.additional.config.location>
+</properties>
+````
+
 ## Maven Wrapper Note
 
 As this setup enforces a minimum maven version,
